@@ -212,19 +212,233 @@ body {
   100% { transform: rotate(360deg); }
 }
 
-/* Generic Utilities */
-.not-found-container {
-  height: 100vh;
+/* Dashboard Layout */
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.dashboard-header {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 2.5rem 0;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.025em;
+}
+
+.header-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding-bottom: 4rem;
+}
+
+/* Controls & Search */
+.dashboard-controls {
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-input {
+  padding-right: 3rem;
+  height: 3.5rem;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.clear-search {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Resource Grid */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* Resource Card */
+.resource-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.resource-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+}
+
+.resource-body {
+  padding: 1.75rem;
+  flex: 1;
+}
+
+.resource-badge {
+  display: inline-block;
+  background-color: #eef2ff;
+  color: var(--primary-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.resource-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.resource-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.resource-meta {
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.resource-author {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.resource-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.resource-link:hover {
+  text-decoration: underline;
+}
+
+.resource-footer {
+  padding: 1rem 1.75rem;
+  background-color: #f9fafb;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Upvote Button */
+.upvote-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.upvote-btn:hover:not(:disabled) {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: #f5f3ff;
+}
+
+.upvote-btn.upvoted {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+.upvote-icon {
+  font-size: 0.8rem;
+}
+
+/* Upvote Animation */
+@keyframes bounce-scale {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.upvote-btn.animating {
+  animation: bounce-scale 0.4s ease;
+}
+
+/* Status Containers */
+.dashboard-status-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 4rem 2rem;
   text-align: center;
-  padding: 1rem;
 }
 
-.not-found-container h1 {
-  font-size: 5rem;
-  color: var(--primary-color);
-  margin-bottom: 1rem;
+.dashboard-status-container h3 {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+}
+
+.error-icon, .empty-icon {
+  font-size: 4rem;
+}
+
+.dashboard-footer-main {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+}
+
+@media (max-width: 640px) {
+  .dashboard-header h1 {
+    font-size: 1.8rem;
+  }
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
 }

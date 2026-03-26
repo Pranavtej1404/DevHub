@@ -25,4 +25,9 @@ api.interceptors.request.use(
   }
 );
 
+export const ENDPOINTS = {
+  RESOURCES: '/resources',
+  UPVOTE: (id) => `/resources/${id}/upvote`,
+};
+
 export default api;

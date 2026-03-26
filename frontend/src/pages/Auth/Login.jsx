@@ -18,8 +18,9 @@ const Login = () => {
     try {
       await login(data);
       setSuccessMsg('Login successful! Redirecting...');
-      // In a real app with a dashboard, we would redirect:
-      // navigate('/dashboard');
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 1000);
       // For this auth-only task, we can just show success or redirect to a placeholder.
     } catch (err) {
       // Error is handled by useAuth hook and populated in `error` state
